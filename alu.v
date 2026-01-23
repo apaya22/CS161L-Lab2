@@ -1,11 +1,11 @@
 //=========================================================================
 // Name & Email must be EXACTLY as in Gradescope roster!
-// Name: 
-// Email: 
+// Name: Andy Payan
+// Email: apaya014@ucr.edu
 // 
-// Assignment name: 
-// Lab section: 
-// TA: 
+// Assignment name: Lab 2
+// Lab section: 21
+// TA: Dr. Knight
 // 
 // I hereby certify that I have not received assistance on this assignment,
 // or used code, from ANY outside source other than the instruction team
@@ -26,7 +26,7 @@
 `define ALU_LESS_THAN   4'b0111
 `define ALU_NOR         4'b1100
   
-`define FUNCT_AND       6'b100100
+`define FUNCT_AND       6'b100100 //
 `define FUNCT_OR        6'b100101
 `define FUNCT_ADD       6'b100000
 `define FUNCT_SUBTRACT 	6'b100010
@@ -40,7 +40,7 @@ module alu (
     input wire [3:0] alu_control,  
     input wire [`WORD_SIZE-1:0] A,
     input wire [`WORD_SIZE-1:0] B, 
-    output reg zero, 
+    output wire zero, 
     output reg [`WORD_SIZE-1:0] result
 );
 
@@ -50,6 +50,21 @@ module alu (
 
 always @(alu_control or A or B) begin
     // Put our code here
+    //ADD, opcode is  0x20
+    //AND opcode is 0x24
+    //OR opcode is 0x25
+    //SUBTRACT opcode is 0x22
+    //LESS THAN opcode is 0x2A
+    case (alu_control)
+        `ALU_ADD: result <= A + B;
+        `ALU_AND: result <= A & B;
+        `ALU_OR: result <= (A | B);
+        `ALU_SUBTRACT: result <= A - B;
+        `ALU_LESS_THAN: result <= $signed(A) < $signed(B);
+        `ALU_NOR: result <= ~(A | B); 
+    endcase
+
 end 
+assign zero = result == 0;
 
 endmodule

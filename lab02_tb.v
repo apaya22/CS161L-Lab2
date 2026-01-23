@@ -1,11 +1,11 @@
 //=========================================================================
 // Name & Email must be EXACTLY as in Gradescope roster!
-// Name: 
-// Email: 
+// Name: Andy Payan
+// Email: apaya014@ucr.edu
 // 
-// Assignment name: 
-// Lab section: 
-// TA: 
+// Assignment name: Lab2
+// Lab section: 21
+// TA: Dr. Knight
 // 
 // I hereby certify that I have not received assistance on this assignment,
 // or used code, from ANY outside source other than the instruction team
@@ -118,7 +118,68 @@ module myalu_tb;
         $write("\tTest Case 1: And ... ");
         test_case(2, 6'h24, 32'h1111, 32'hffff, 1'b0, 32'h1111);
 
-        // Copy the code above and change params to do tests from table        
+        // // Copy the code above and change params to do tests from table        
+        $write("\tTest Case 2: And ... ");
+        test_case(2, 6'h24, 32'h0000, 32'hffff, 1'b1, 32'h0000);
+                $write("\tTest Case 3: Or ... ");
+        test_case(2, 6'h25, 32'h1111, 32'hffff, 1'b0, 32'hffff);
+
+        $write("\tTest Case 4: Or ... ");
+        test_case(2, 6'h25, 32'h0000, 32'h0000, 1'b1, 32'h0000);
+
+        $write("\tTest Case 5: Add ... ");
+        test_case(2, 6'h20, 32'h0001, 32'hffff, 1'b0, 32'h10000);
+
+        $write("\tTest Case 6: Add ... ");
+        test_case(2, 6'h20, 32'h1111, 32'hffff, 1'b0, 32'h11110);
+
+        $write("\tTest Case 7: Add ... ");
+        test_case(2, 6'h20, 32'h0001, 32'hffffffff, 1'b1, 32'h0000);
+
+        $write("\tTest Case 8: Add ... ");
+        test_case(2, 6'h20, 32'h0001, 32'hfffffffe, 1'b0, 32'hffffffff);
+
+        $write("\tTest Case 9: Sub ... ");
+        test_case(2, 6'h22, 32'h0001, 32'hffffffff, 1'b0, 32'h0002);
+
+        $write("\tTest Case 10: Sub ... ");
+        test_case(2, 6'h22, 32'hffffffff, 32'h0001, 1'b0, 32'hfffffffe);
+
+        $write("\tTest Case 11: Sub ... ");
+        test_case(2, 6'h22, 32'hffffffff, 32'hffffffff, 1'b1, 32'h0000);
+
+        $write("\tTest Case 12: Sub ... ");
+        test_case(2, 6'h22, 32'h0001, 32'h0001, 1'b1, 32'h0000);
+
+        $write("\tTest Case 13: Slt ... ");
+        test_case(2, 6'h2A, 32'h0002, 32'h0002, 1'b1, 32'h0000);
+
+        $write("\tTest Case 14: Slt ... ");
+        test_case(2, 6'h2A, 32'h0002, 32'h0001, 1'b1, 32'h0000);
+
+        $write("\tTest Case 15: Slt ... ");
+        test_case(2, 6'h2A, 32'h0001, 32'h0002, 1'b0, 32'h0001);
+
+        $write("\tTest Case 16: Slt ... ");
+        test_case(2, 6'h2A, 32'hffffffff, 32'h0001, 1'b0, 32'h0001);
+
+        $write("\tTest Case 17: Slt ... ");
+        test_case(2, 6'h2A, 32'h0001, 32'hffffffff, 1'b1, 32'h0000);
+
+        $write("\tTest Case 18: Nor ... ");
+        test_case(2, 6'h27, 32'h1111, 32'hffff, 1'b0, 32'hffff0000);
+
+        $write("\tTest Case 19: Nor ... ");
+        test_case(2, 6'h27, 32'h0000, 32'h0000, 1'b0, 32'hffffffff);
+
+        $write("\tTest Case 20: Add ... ");
+        test_case(0, 6'h27, 32'h0001, 32'hffff, 1'b0, 32'h10000);
+        
+        $write("\tTest Case 21: Slt ... ");
+        test_case(1, 6'h2A, 32'hffff, 32'h0001, 1'b0, 32'hfffe);
+
+        $write("\tTest Case 22: And ... ");
+        test_case(1, 6'h24, 32'h0001, 32'h0001, 1'b1, 32'h0000);
 
         // -------------------------------------------------------
         // End testing
